@@ -1,0 +1,6 @@
+# Initial NetScope dependencies; pin tested versions before a release.
+fastapi
+uvicorn
+httpx
+apscheduler
+numpy
