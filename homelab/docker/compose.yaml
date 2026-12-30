@@ -1,0 +1,32 @@
+services:
+  web:
+    image: nginx:alpine
+    container_name: netlab-web
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    networks:
+      - netlab
+
+  api:
+    build:
+      context: ../services/diagnostic-api
+    container_name: netlab-diagnostic-api
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    networks:
+      - netlab
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"
+      interval: 15s
+      timeout: 3s
+      retries: 3
+
+networks:
+  netlab:
+    driver: bridge

@@ -1,6 +1,2 @@
-# Initial NetScope dependencies; pin tested versions before a release.
-fastapi
-uvicorn
-httpx
-apscheduler
-numpy
+fastapi==0.170.4
+uvicorn==0.58.0
